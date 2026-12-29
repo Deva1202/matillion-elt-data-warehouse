@@ -1,0 +1,4 @@
+{"order_month": "2026-12", "region": "us-east-1", "customer_tier": "GOLD", "category": "Electronics", "total_orders": 2, "total_units": 5, "total_revenue": 504.98}
+{"order_month": "2026-11", "region": "us-east-1", "customer_tier": "PLATINUM", "category": "Furniture", "total_orders": 1, "total_units": 1, "total_revenue": 450.0}
+{"order_month": "2026-11", "region": "us-west-2", "customer_tier": "SILVER", "category": "Electronics", "total_orders": 1, "total_units": 1, "total_revenue": 120.0}
+{"order_month": "2026-11", "region": "us-east-1", "customer_tier": "GOLD", "category": "Electronics", "total_orders": 1, "total_units": 2, "total_revenue": 51.0}

@@ -1,0 +1,63 @@
+{
+  "job_name": "trans_orders_curated",
+  "job_type": "TRANSFORMATION",
+  "description": "Matillion Transformation Job compiled to Pushdown SQL: Clean -> Calculate -> Deduplicate -> Join -> Aggregate -> Rewrite Tables",
+  "components": [
+    {
+      "id": "input_orders",
+      "type": "Table Input",
+      "table": "stg_orders"
+    },
+    {
+      "id": "input_customers",
+      "type": "Table Input",
+      "table": "stg_customers"
+    },
+    {
+      "id": "filter_valid_orders",
+      "type": "Filter",
+      "input": "input_orders",
+      "condition": "customer_id IS NOT NULL AND TRIM(customer_id) != '' AND quantity > 0 AND unit_price > 0"
+    },
+    {
+      "id": "calc_order_metrics",
+      "type": "Calculator",
+      "input": "filter_valid_orders",
+      "expressions": {
+        "product_name": "TRIM(product_name)",
+        "total_amount": "ROUND(quantity * unit_price, 2)",
+        "order_tier": "CASE WHEN quantity * unit_price >= 300 THEN 'HIGH' WHEN quantity * unit_price >= 100 THEN 'MEDIUM' ELSE 'LOW' END",
+        "order_month": "SUBSTR(order_date, 1, 7)"
+      }
+    },
+    {
+      "id": "rank_dedup_orders",
+      "type": "Rank",
+      "input": "calc_order_metrics",
+      "partition_by": ["order_id"],
+      "order_by": ["order_date DESC"],
+      "filter_rank": 1
+    },
+    {
+      "id": "join_customers",
+      "type": "Join",
+      "left": "rank_dedup_orders",
+      "right": "input_customers",
+      "join_type": "INNER",
+      "on": "customer_id",
+      "output_table": "fact_orders"
+    },
+    {
+      "id": "agg_monthly_revenue",
+      "type": "Aggregate",
+      "input": "join_customers",
+      "group_by": ["order_month", "region", "customer_tier", "category"],
+      "aggregations": {
+        "total_orders": "COUNT(order_id)",
+        "total_units": "SUM(quantity)",
+        "total_revenue": "ROUND(SUM(total_amount), 2)"
+      },
+      "output_table": "fact_orders_monthly"
+    }
+  ]
+}

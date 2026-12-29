@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+output/warehouse.db
+terraform/.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl

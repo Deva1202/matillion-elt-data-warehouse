@@ -1,0 +1,9 @@
+order_id,customer_id,product_name,category,quantity,unit_price,order_date,region
+ORD-1001,CUST-01,  Wireless Mouse ,Electronics,2,25.50,2026-11-15,us-east-1
+ORD-1002,CUST-02,Mechanical Keyboard,Electronics,1,120.00,2026-11-15,us-west-2
+ORD-1002,CUST-02,Mechanical Keyboard,Electronics,1,120.00,2026-11-15,us-west-2
+ORD-1003,CUST-03,Standing Desk,Furniture,1,450.00,2026-11-16,us-east-1
+ORD-1004,CUST-01,USB-C Hub,Electronics,3,35.00,2026-12-01,us-east-1
+ORD-1005,,Broken Row,Misc,1,10.00,2026-12-01,eu-west-1
+ORD-1006,CUST-04,Monitor Stand,Furniture,-2,40.00,2026-12-02,us-west-2
+ORD-1007,CUST-05,Noise Cancelling Headphones,Electronics,2,199.99,2026-12-02,us-east-1

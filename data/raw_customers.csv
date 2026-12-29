@@ -1,0 +1,6 @@
+customer_id,customer_name,customer_tier,country,signup_date
+CUST-01,Alice Johnson,GOLD,US,2024-03-10
+CUST-02,Bob Smith,SILVER,US,2025-01-22
+CUST-03,Carol Davis,PLATINUM,US,2023-07-05
+CUST-04,Dan Lee,BRONZE,US,2025-06-14
+CUST-05,Eva Martinez,GOLD,US,2024-11-01

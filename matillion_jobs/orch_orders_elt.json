@@ -1,0 +1,60 @@
+{
+  "job_name": "orch_orders_elt",
+  "job_type": "ORCHESTRATION",
+  "description": "End-to-end Matillion Orchestration Job: Extract/Load from S3 -> Transform in Warehouse -> Unload Analytics -> SNS Alert on Failure",
+  "variables": {
+    "env_name": "dev",
+    "s3_raw_path": "data",
+    "s3_export_path": "output/analytics_export.jsonl",
+    "target_schema": "analytics"
+  },
+  "components": [
+    {
+      "id": "start_1",
+      "type": "Start",
+      "next_success": "s3_load_orders"
+    },
+    {
+      "id": "s3_load_orders",
+      "type": "S3 Load",
+      "source_file": "raw_orders.csv",
+      "target_table": "stg_orders",
+      "format": "CSV",
+      "next_success": "s3_load_customers",
+      "next_failure": "sns_failure_alert"
+    },
+    {
+      "id": "s3_load_customers",
+      "type": "S3 Load",
+      "source_file": "raw_customers.csv",
+      "target_table": "stg_customers",
+      "format": "CSV",
+      "next_success": "run_trans_curated",
+      "next_failure": "sns_failure_alert"
+    },
+    {
+      "id": "run_trans_curated",
+      "type": "Run Transformation",
+      "transformation_job": "trans_orders_curated",
+      "next_success": "s3_unload_summary",
+      "next_failure": "sns_failure_alert"
+    },
+    {
+      "id": "s3_unload_summary",
+      "type": "S3 Unload",
+      "source_table": "fact_orders_monthly",
+      "target_file": "output/analytics_export.jsonl",
+      "next_success": "end_success"
+    },
+    {
+      "id": "sns_failure_alert",
+      "type": "SNS Message",
+      "topic": "matillion-elt-alerts",
+      "message": "Matillion Orchestration Job orch_orders_elt failed!"
+    },
+    {
+      "id": "end_success",
+      "type": "End Success"
+    }
+  ]
+}
